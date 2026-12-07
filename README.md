@@ -10,6 +10,12 @@ The public website has no upload form, playlist editor, admin page, or write API
 
 A visitor can change playback or modify a copy in their own browser. That never changes your repository or the site served to other listeners. Published audio is publicly accessible and can be downloaded by anyone with the link.
 
+## Search visibility
+
+The listener page requests exclusion from search results using static `robots`, `googlebot`, and `bingbot` metadata (`noindex`, `nofollow`, and preview restrictions). These are voluntary crawler instructions, not access control; they cannot hide the public GitHub repository or guarantee removal from every search engine. Open Graph tags remain available for shared-link previews.
+
+Do not block the listener page in `robots.txt`: crawlers need to fetch it to read `noindex`. On this GitHub Pages project URL, robots.txt would need to live at `https://mke-joe.github.io/robots.txt`, outside this project's published subdirectory. A file at `/Thunderbird-Radio/robots.txt` would not control crawling. See [Google's noindex guidance](https://developers.google.com/search/docs/crawling-indexing/block-indexing).
+
 ## Add or remove tracks
 
 1. Add your audio files to `dist/audio/` in this repository. Remove a file from that folder to remove its track. Delete the three demo WAV files when you are ready to replace them.

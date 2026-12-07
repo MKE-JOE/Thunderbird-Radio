@@ -16,7 +16,7 @@ function buildOrder() { const indexes = state.playlist.tracks.map((_, i) => i); 
 function metadata() {
   const current = track();
   if (!current || !('mediaSession' in navigator)) return;
-  try { navigator.mediaSession.metadata = new MediaMetadata({ title: current.title, artist: current.artist, album: state.playlist.title, artwork: [{ src: new URL('assets/icon.svg', location.href).href, sizes: '64x64', type: 'image/svg+xml' }] }); } catch { /* Older browsers may not accept SVG artwork. */ }
+  try { navigator.mediaSession.metadata = new MediaMetadata({ title: current.title, artist: current.artist, album: state.playlist.title, artwork: [{ src: new URL('assets/eagle-record-label.png?v=media-eagle', location.href).href, sizes: '400x400', type: 'image/png' }] }); } catch { /* Metadata support varies by browser. */ }
 }
 function updatePosition() {
   const duration = Number.isFinite(audio.duration) ? audio.duration : track()?.duration || 0;
@@ -36,6 +36,7 @@ function updatePlayback() {
   icon($('play'), isPlaying ? 'pause' : 'play'); $('play').setAttribute('aria-label', isPlaying ? 'Pause' : 'Play');
   icon($('play-all'), isPlaying ? 'pause' : 'play'); $('play-all').querySelector('span').textContent = isPlaying ? 'Pause' : 'Play all';
   $('playing-bars').classList.toggle('active', isPlaying);
+  document.querySelector('.record').classList.toggle('is-playing', isPlaying);
   $('now-title').textContent = track()?.title || idleTitle;
   $('now-artist').textContent = track()?.artist || idleArtist;
   $('track-list').querySelectorAll('.track-button').forEach((button, i) => {

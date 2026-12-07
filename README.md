@@ -52,6 +52,7 @@ Checks cover audio URL validation, playlist defaults, filenames, shuffle integri
 - Touch-friendly layouts, keyboard focus, screen-reader labels, and reduced motion.
 - Space toggles playback; left/right arrows seek 10 seconds outside interactive controls.
 - Lock-screen controls through the Media Session API where available.
+- The record spins clockwise while playing and pauses in place. Native lock-screen artwork uses the eagle image; the webpage cannot animate the phone's native lock screen.
 - iPhone/iPad use device volume buttons; mute remains in the player.
 - Each listener plays independently. This is on-demand streaming, not a synchronized live broadcast.
 

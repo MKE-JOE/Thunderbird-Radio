@@ -75,3 +75,7 @@ input[type=range]{height:24px;margin:0;background:linear-gradient(to right,#6382
 #repeat{position:relative}
 .repeat-one{position:absolute;top:0;right:0;min-width:13px;height:13px;display:grid;place-items:center;border-radius:50%;background:#294d31;color:#fff;font-size:9px;line-height:1;font-weight:700}
 [data-theme="dark"] .repeat-one{background:var(--accent);color:#203c33}
+
+/* Touch browsers can retain hover after a tap; Off must still look inactive. */
+#repeat[aria-pressed="false"]{background:transparent;color:#698260}
+[data-theme="dark"] #repeat[aria-pressed="false"]{color:#c5d9b8}

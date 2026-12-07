@@ -2,6 +2,8 @@ import { normalizePlaylist, formatTime, shuffled } from './playlist.js';
 
 const $ = (id) => document.getElementById(id);
 const audio = $('audio');
+const idleTitle = $('now-title').textContent;
+const idleArtist = $('now-artist').textContent;
 const state = { playlist: { title: 'Thunderbird Radio', curator: 'MKE-JOE', description: '', tracks: [] }, current: -1, order: [], shuffle: false, repeat: false };
 let toastTimeout, playRequest = 0;
 const shareURL = new URL('./', location.href).href;
@@ -34,8 +36,8 @@ function updatePlayback() {
   icon($('play'), isPlaying ? 'pause' : 'play'); $('play').setAttribute('aria-label', isPlaying ? 'Pause' : 'Play');
   icon($('play-all'), isPlaying ? 'pause' : 'play'); $('play-all').querySelector('span').textContent = isPlaying ? 'Pause' : 'Play all';
   $('playing-bars').classList.toggle('active', isPlaying);
-  $('now-title').textContent = track()?.title || 'Pick something good.';
-  $('now-artist').textContent = track()?.artist || 'Your playlist is ready when you are';
+  $('now-title').textContent = track()?.title || idleTitle;
+  $('now-artist').textContent = track()?.artist || idleArtist;
   $('track-list').querySelectorAll('.track-button').forEach((button, i) => {
     const active = i === state.current;
     button.classList.toggle('active', active);
@@ -157,7 +159,7 @@ async function copyLink() {
   try { await navigator.clipboard.writeText(shareURL); toast('Playlist link copied. Pass it on.'); $('share-dialog').close(); }
   catch { $('share-url').focus(); $('share-url').select(); toast('Select and copy the link above.'); }
 }
-$('share').addEventListener('click', async () => {
+$('share')?.addEventListener('click', async () => {
   if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) toast('This is a local preview. Publish the site to get a link others can open.');
   $('share-url').value = shareURL; $('share-dialog').showModal();
 });

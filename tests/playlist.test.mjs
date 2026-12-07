@@ -26,7 +26,7 @@ test('shuffle never changes the source list or loses or duplicates a track', () 
 test('the shipped listener page contains no upload or playlist management interface', async () => {
   const html = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8');
   assert.doesNotMatch(html, /type=["']file|id=["'](?:editor|manage|export|file-input)|contenteditable/i);
-  assert.match(html, /id="play"/); assert.match(html, /id="share"/);
+  assert.match(html, /id="play"/);
 });
 test('anonymous write requests cannot change the playlist and byte ranges still work', async (t) => {
   const server = createPreviewServer();

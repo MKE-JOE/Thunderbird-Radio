@@ -26,3 +26,7 @@ input[type=range]{height:24px;margin:0;background:linear-gradient(to right,#6382
 /* The supplied eagle image fills the record label at every size. */
 .record-label{background:transparent;gap:0;transform:none;overflow:hidden}
 .record-label img{display:block;width:100%;height:100%;object-fit:contain}
+
+/* Transparent thunderbird mark replaces the sleeve's music note. */
+.cover-mark{display:block;flex:none;width:30px;height:23px;object-fit:contain}
+@media(max-width:700px){.cover-mark{width:25px;height:19px}}

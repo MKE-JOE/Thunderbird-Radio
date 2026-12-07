@@ -7,7 +7,8 @@
   <meta name="description" content="A private audio stream for the Eagle Sundance family.">
   <title>Thunderbird Radio · A piece of home to carry with you</title>
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
-  <link rel="stylesheet" href="styles.css?v=955ff4a5803e">
+  <script src="theme.js?v=a0e476b1f91c"></script>
+  <link rel="stylesheet" href="styles.css?v=5e8e79d06d04">
   <script type="module" src="app.js?v=optional-sharing"></script>
 </head>
 <body>
@@ -28,9 +29,13 @@
   </defs></svg>
 
   <header class="site-header wrap">
-    <a class="brand" href="./" aria-label="Thunderbird Radio home"><img class="brand-symbol" src="assets/sun-logo.svg?v=title-ink-203c33" alt="" width="64" height="32">thunderbird radio<span class="brand-dot">.</span></a>
+    <a class="brand" href="./" aria-label="Thunderbird Radio home"><span class="brand-symbol" aria-hidden="true"></span>thunderbird radio<span class="brand-dot">.</span></a>
     <!--<span class="header-caption">additional header</span>-->
     <!--<button class="button button-outline share-button" id="share" aria-label="Share playlist"><svg aria-hidden="true"><use href="#i-link"/></svg><span>Share playlist</span></button>-->
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
+      <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 13a8.5 8.5 0 0 1-9.7-9.7A8.5 8.5 0 1 0 20.7 13Z"/></svg>
+      <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+    </button>
   </header>
 
   <main class="wrap">

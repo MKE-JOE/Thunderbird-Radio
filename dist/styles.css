@@ -16,3 +16,7 @@ input[type=range]{height:24px;margin:0;background:linear-gradient(to right,#6382
 @media(max-width:480px){.hero-description{font-size:14px}.playlist-meta{font-size:12px}.track-name strong{font-size:14px}.total-time{font-size:12px}.track-thumb{display:none}.site-footer>span{max-width:180px}}
 
 @media(max-width:480px){.brand{font-size:20px}.site-footer{align-items:flex-start;flex-wrap:wrap}}
+
+/* Header mark: original thunderbird silhouette with spaced, rounded vertical bars. */
+.brand-symbol{display:block;flex:none;width:44px;height:44px;margin-right:9px;object-fit:contain}
+@media(max-width:480px){.brand-symbol{width:32px;height:32px;margin-right:7px}.site-header{gap:10px}}

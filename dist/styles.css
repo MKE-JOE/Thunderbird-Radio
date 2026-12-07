@@ -18,5 +18,6 @@ input[type=range]{height:24px;margin:0;background:linear-gradient(to right,#6382
 @media(max-width:480px){.brand{font-size:20px}.site-footer{align-items:flex-start;flex-wrap:wrap}}
 
 /* Header mark: original thunderbird silhouette with spaced, rounded vertical bars. */
-.brand-symbol{display:block;flex:none;width:44px;height:44px;margin-right:9px;object-fit:contain}
-@media(max-width:480px){.brand-symbol{width:32px;height:32px;margin-right:7px}.site-header{gap:10px}}
+.brand-symbol{display:block;flex:none;width:64px;height:48px;margin-right:11px;object-fit:contain}
+@media(max-width:480px){.brand-symbol{width:48px;height:36px;margin-right:8px}.site-header{gap:10px}}
+@media(max-width:360px){.brand{font-size:18px}}

@@ -133,7 +133,6 @@ $('shuffle').addEventListener('click', () => setShuffle(!state.shuffle));
 $('shuffle-all').addEventListener('click', () => { setShuffle(true); const index = state.order[Math.floor(Math.random() * state.order.length)]; selectTrack(index, true); buildOrder(); });
 $('repeat').addEventListener('click', () => {
   setRepeat({ off: 'all', all: 'one', one: 'off' }[state.repeat]);
-  toast({ off: 'Repeat off', all: 'Repeating the full playlist', one: 'Repeating the current track' }[state.repeat]);
 });
 setRepeat('off');
 $('seek').addEventListener('input', () => seekTo(Number($('seek').value) / 1000 * audio.duration));

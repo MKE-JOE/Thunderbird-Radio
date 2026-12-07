@@ -1,0 +1,28 @@
+{
+  "title": "Thunderbird Radio",
+  "description": "A little collection. A good pair of headphones.\nPress play and stay a while.",
+  "curator": "MKE-JOE",
+  "tracks": [
+    {
+      "title": "First Light",
+      "artist": "Home Brew",
+      "src": "audio/01-first-light.wav",
+      "duration": 24,
+      "note": "Original demo · Ambient"
+    },
+    {
+      "title": "Windows Open",
+      "artist": "Home Brew",
+      "src": "audio/02-windows-open.wav",
+      "duration": 24,
+      "note": "Original demo · Downtempo"
+    },
+    {
+      "title": "After Hours",
+      "artist": "Home Brew",
+      "src": "audio/03-after-hours.wav",
+      "duration": 24,
+      "note": "Original demo · Ambient"
+    }
+  ]
+}

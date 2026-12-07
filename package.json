@@ -1,0 +1,13 @@
+{
+  "name": "thunderbird-radio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A small, shareable audio playlist. No framework, no tracking, no backend required.",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "build": "node scripts/build-playlist.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

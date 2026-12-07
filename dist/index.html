@@ -29,24 +29,24 @@
 
   <header class="site-header wrap">
     <a class="brand" href="./" aria-label="Thunderbird Radio home"><img class="brand-symbol" src="assets/sun-logo.svg?v=title-ink-203c33" alt="" width="64" height="32">thunderbird radio<span class="brand-dot">.</span></a>
-    <span class="header-caption">Good sounds. Good company.</span>
-    <button class="button button-outline share-button" id="share" aria-label="Share playlist"><svg aria-hidden="true"><use href="#i-link"/></svg><span>Share playlist</span></button>
-  </header>
+    <!--<span class="header-caption">additional header</span>-->
+    <!--<button class="button button-outline share-button" id="share" aria-label="Share playlist"><svg aria-hidden="true"><use href="#i-link"/></svg><span>Share playlist</span></button>
+  </header>-->
 
   <main class="wrap">
     <section class="hero" aria-labelledby="playlist-title">
       <div class="cover-art" role="img" aria-label="Abstract record sleeve in sage, lavender, and forest green">
-        <div class="cover-top"><span>HOME BREW</span><svg><use href="#i-music"/></svg></div>
-        <div class="record"><div class="record-label"><span>hb.</span><b></b><small>SIDE A / PRESS PLAY</small></div></div>
-        <div class="cover-bottom"><span>A COLLECTION<br>OF GOOD SOUNDS.</span><span class="cover-spark">✳</span></div>
+        <div class="cover-top"><span>CEREMONY SONGS</span><svg><use href="#i-music"/></svg></div>
+        <div class="record"><div class="record-label"><span>tr.</span><b></b><small>SIDE A / PRESS PLAY</small></div></div>
+        <div class="cover-bottom"><span>A COLLECTION<br>OF PRAYER SONGS.</span><span class="cover-spark">✳</span></div>
       </div>
       <div class="hero-copy">
-        <div class="eyebrow"><span class="eyebrow-line"></span>YOUR LITTLE LISTENING SPACE</div>
+        <div class="eyebrow"><span class="eyebrow-line"></span>YOUR LITTLE PIECE OF HOME</div>
         <h1 id="playlist-title">Thunderbird Radio</h1>
-        <p class="hero-description" id="playlist-description">A little collection. A good pair of headphones.<br class="desktop-break"> Press play and stay a while.</p>
-        <p class="playlist-meta"><span class="mini-brand">hb.</span><span id="curator">Curated by MKE-JOE</span><span class="separator">·</span><span id="hero-count">Loading tracks…</span></p>
+        <p class="hero-description" id="playlist-description">Do not share this playlist publicly. It exists as a collection of songs for our Eagle Sundance family to respect, protect, and learn.<br class="desktop-break"> These songs are our prayers.</p>
+        <p class="playlist-meta"><span class="mini-brand">tr.</span><span id="curator">Curated by MKE-JOE</span><span class="separator">·</span><span id="hero-count">Loading tracks…</span></p>
         <div class="hero-actions"><button class="button button-primary" id="play-all"><svg><use href="#i-play"/></svg><span>Play all</span></button><button class="button button-outline" id="shuffle-all"><svg><use href="#i-shuffle"/></svg><span>Shuffle</span></button></div>
-        <p class="listening-note">Made for listening. Shared with you.</p>
+        <!--<p class="listening-note">Made for listening. Shared with you.</p>-->
       </div>
     </section>
 
@@ -57,15 +57,15 @@
         <ol class="track-list" id="track-list" aria-label="Playlist tracks"></ol>
         <div class="empty-state" id="empty-state" hidden><svg><use href="#i-music"/></svg><h3>The next session is on its way.</h3><p>There are no tracks to play right now. Check back soon.</p></div>
       </div>
-      <p class="playlist-footnote" id="playlist-footnote">One playlist. As many listens as you like.</p>
+      <!--<p class="playlist-footnote" id="playlist-footnote">One playlist. As many listens as you like.</p>-->
     </section>
   </main>
 
-  <footer class="site-footer wrap"><span>A small corner of the internet, with the volume up.</span><span>Curated by MKE-JOE</span></footer>
+  <!--<footer class="site-footer wrap"><span>A small corner of the internet, with the volume up.</span><span>Curated by MKE-JOE</span></footer>-->
 
   <section class="player" aria-label="Audio player">
     <div class="player-inner wrap">
-      <div class="now-playing"><div class="mini-cover" aria-hidden="true"><div></div></div><div class="now-info"><strong id="now-title">Pick something good.</strong><span id="now-artist">Your playlist is ready when you are</span></div><span class="playing-bars" id="playing-bars" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <div class="now-playing"><div class="mini-cover" aria-hidden="true"><div></div></div><div class="now-info"><strong id="now-title">thunderbird radio.</strong><span id="now-artist">Your little piece of home.</span></div><span class="playing-bars" id="playing-bars" aria-hidden="true"><i></i><i></i><i></i></span></div>
       <div class="playback"><div class="transport"><button class="icon-button secondary-control" id="shuffle" aria-label="Shuffle off" aria-pressed="false"><svg><use href="#i-shuffle"/></svg></button><button class="icon-button" id="previous" aria-label="Previous track"><svg><use href="#i-prev"/></svg></button><button class="icon-button main-play" id="play" aria-label="Play"><svg><use href="#i-play"/></svg></button><button class="icon-button" id="next" aria-label="Next track"><svg><use href="#i-next"/></svg></button><button class="icon-button secondary-control" id="repeat" aria-label="Repeat off" aria-pressed="false"><svg><use href="#i-repeat"/></svg></button></div><div class="seek-row"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek through track" aria-valuetext="0 seconds" disabled><span id="duration">0:00</span></div></div>
       <div class="volume-control"><button class="icon-button" id="mute" aria-label="Mute" aria-pressed="false"><svg><use href="#i-volume"/></svg></button><input id="volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume" aria-valuetext="80 percent"><span class="volume-hint" id="volume-hint" hidden>Use your device volume</span></div>
     </div>

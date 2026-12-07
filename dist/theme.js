@@ -9,7 +9,7 @@
   function applyTheme(theme) {
     const dark = theme === 'dark';
     document.documentElement.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#111b18' : '#f7f9f6');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0d1631' : '#f4f6fc');
     const toggle = document.getElementById('theme-toggle');
     if (toggle) {
       toggle.setAttribute('aria-pressed', String(dark));

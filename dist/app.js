@@ -1,10 +1,10 @@
-import { normalizePlaylist, formatTime, shuffled } from './playlist.js';
+import { normalizePlaylist, formatTime, shuffled, nextTrackIndex } from './playlist.js?v=repeat-modes';
 
 const $ = (id) => document.getElementById(id);
 const audio = $('audio');
 const idleTitle = $('now-title').textContent;
 const idleArtist = $('now-artist').textContent;
-const state = { playlist: { title: 'Thunderbird Radio', curator: 'MKE-JOE', description: '', tracks: [] }, current: -1, order: [], shuffle: false, repeat: false };
+const state = { playlist: { title: 'Thunderbird Radio', curator: 'MKE-JOE', description: '', tracks: [] }, current: -1, order: [], shuffle: false, repeat: 'off' };
 let toastTimeout, playRequest = 0;
 const shareURL = new URL('./', location.href).href;
 
@@ -101,10 +101,8 @@ function togglePlay() {
   else { ++playRequest; audio.pause(); }
 }
 function next(fromEnd = false) {
-  if (!state.order.length) return;
-  const position = state.order.indexOf(state.current);
-  if (position >= state.order.length - 1 && fromEnd && !state.repeat) { updatePlayback(); return; }
-  const index = state.order[(position + 1) % state.order.length];
+  const index = nextTrackIndex(state.order, state.current, state.repeat, fromEnd);
+  if (index === null) { updatePlayback(); return; }
   selectTrack(index, fromEnd || !audio.paused);
 }
 function previous() {
@@ -116,13 +114,28 @@ function previous() {
 function setShuffle(on) {
   state.shuffle = on; buildOrder(); $('shuffle').setAttribute('aria-pressed', String(on)); $('shuffle').setAttribute('aria-label', `Shuffle ${on ? 'on' : 'off'}`);
 }
+function setRepeat(mode) {
+  state.repeat = mode;
+  // Native looping repeats a track reliably, including in background playback.
+  audio.loop = mode === 'one';
+  const label = { off: 'Repeat off', all: 'Repeat playlist', one: 'Repeat track' }[mode];
+  const action = { off: 'Click to repeat the playlist', all: 'Click to repeat this track', one: 'Click to turn repeat off' }[mode];
+  $('repeat').setAttribute('aria-pressed', String(mode !== 'off'));
+  $('repeat').setAttribute('aria-label', label);
+  $('repeat').title = `${label}. ${action}.`;
+  $('repeat').querySelector('.repeat-one').hidden = mode !== 'one';
+}
 function seekTo(time) { if (Number.isFinite(audio.duration)) { audio.currentTime = Math.max(0, Math.min(time, audio.duration)); updatePosition(); } }
 
 $('play').addEventListener('click', togglePlay); $('play-all').addEventListener('click', togglePlay);
 $('next').addEventListener('click', () => next()); $('previous').addEventListener('click', previous);
 $('shuffle').addEventListener('click', () => setShuffle(!state.shuffle));
 $('shuffle-all').addEventListener('click', () => { setShuffle(true); const index = state.order[Math.floor(Math.random() * state.order.length)]; selectTrack(index, true); buildOrder(); });
-$('repeat').addEventListener('click', () => { state.repeat = !state.repeat; $('repeat').setAttribute('aria-pressed', String(state.repeat)); $('repeat').setAttribute('aria-label', `Repeat playlist ${state.repeat ? 'on' : 'off'}`); });
+$('repeat').addEventListener('click', () => {
+  setRepeat({ off: 'all', all: 'one', one: 'off' }[state.repeat]);
+  toast({ off: 'Repeat off', all: 'Repeating the full playlist', one: 'Repeating the current track' }[state.repeat]);
+});
+setRepeat('off');
 $('seek').addEventListener('input', () => seekTo(Number($('seek').value) / 1000 * audio.duration));
 ['play', 'pause', 'ended'].forEach(event => audio.addEventListener(event, updatePlayback));
 audio.addEventListener('ended', () => next(true));

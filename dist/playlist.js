@@ -49,3 +49,12 @@ export function shuffled(values, random = Math.random) {
   return result;
 }
 
+// Automatic playback respects repeat; a listener's Next command always advances.
+export function nextTrackIndex(order, current, repeat = 'off', fromEnd = false) {
+  if (!order.length) return null;
+  const position = order.indexOf(current);
+  if (fromEnd && repeat === 'one' && position >= 0) return current;
+  if (fromEnd && repeat === 'off' && position === order.length - 1) return null;
+  return order[(position + 1) % order.length];
+}
+

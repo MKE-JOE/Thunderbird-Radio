@@ -47,7 +47,8 @@ Checks cover audio URL validation, playlist defaults, filenames, shuffle integri
 
 ## Player features
 
-- Play/pause, previous/next, mute, volume, seeking, shuffle, and playlist repeat.
+- Play/pause, previous/next, mute, volume, seeking, shuffle, and repeat.
+- The repeat button cycles through **Off → Repeat playlist → Repeat track (1)**. Next and Previous still change tracks in either repeat mode.
 - Touch-friendly layouts, keyboard focus, screen-reader labels, and reduced motion.
 - Space toggles playback; left/right arrows seek 10 seconds outside interactive controls.
 - Lock-screen controls through the Media Session API where available.

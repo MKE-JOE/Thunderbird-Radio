@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { normalizePlaylist, safeAudioSource, trackName, shuffled } from '../dist/playlist.js';
+import { normalizePlaylist, safeAudioSource, trackName, shuffled, nextTrackIndex } from '../dist/playlist.js';
 import { createPreviewServer } from '../scripts/serve.mjs';
 
 test('published audio links reject executable, local, credential-bearing and mixed-content URLs', () => {
@@ -22,6 +22,29 @@ test('new audio filenames provide the artist and track name', () => {
 test('shuffle never changes the source list or loses or duplicates a track', () => {
   const source = [0, 1, 2, 3, 4]; const result = shuffled(source, () => .2);
   assert.deepEqual(source, [0, 1, 2, 3, 4]); assert.deepEqual([...result].sort(), source); assert.notDeepEqual(result, source);
+});
+test('repeat off advances normally and stops when the final track ends', () => {
+  assert.equal(nextTrackIndex([0, 1, 2], 0, 'off', true), 1);
+  assert.equal(nextTrackIndex([0, 1, 2], 2, 'off', true), null);
+  assert.equal(nextTrackIndex([0, 1, 2], -1, 'off'), 0);
+});
+test('playlist repeat wraps to the first track in the current shuffled order', () => {
+  const order = [2, 0, 1];
+  assert.equal(nextTrackIndex(order, 1, 'all', true), 2);
+  assert.equal(nextTrackIndex(order, 2, 'all', true), 0);
+  assert.deepEqual(order, [2, 0, 1]);
+});
+test('track repeat replays the current track while manual Next still advances', () => {
+  assert.equal(nextTrackIndex([2, 0, 1], 0, 'one', true), 0);
+  assert.equal(nextTrackIndex([2, 0, 1], 1, 'one', true), 1);
+  assert.equal(nextTrackIndex([2, 0, 1], 0, 'one'), 1);
+  assert.equal(nextTrackIndex([2, 0, 1], 1, 'one'), 2);
+});
+test('repeat modes handle empty and single-track playlists', () => {
+  for (const mode of ['off', 'all', 'one']) assert.equal(nextTrackIndex([], -1, mode, true), null);
+  assert.equal(nextTrackIndex([0], 0, 'off', true), null);
+  assert.equal(nextTrackIndex([0], 0, 'all', true), 0);
+  assert.equal(nextTrackIndex([0], 0, 'one', true), 0);
 });
 test('the shipped listener page contains no upload or playlist management interface', async () => {
   const html = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8');
